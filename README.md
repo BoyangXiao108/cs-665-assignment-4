@@ -1,30 +1,60 @@
 
 | CS-665       | Software Design & Patterns |
 |--------------|----------------------------|
-| Name         | FIRST_NAME LAST_NAME       |
-| Date         | MM/DD/YYYY                 |
-| Course       | Fall / Spring / Summer     |
-| Assignment # |                            |
+| Name         | Boyang Xiao                |
+| Date         | 11/03/2025                 |
+| Course       | Fall                       |
+| Assignment # | 4                          |
 
 # Assignment Overview
-Please add a paragraph or two overviewing the objectives of the assignment.
+This assignment focuses on integrating a legacy system with a modern interface.  
+The goal is to enable a new customer data access interface (REST API over HTTPS)  
+to interact seamlessly with an old legacy system that retrieves data through a USB-connected disk containing binary files.  
+
+The solution demonstrates how to reuse the legacy system’s functionality without modifying its internal implementation,  
+by applying a suitable **Software Design Pattern** to bridge the two incompatible interfaces.  
+JUnit tests are implemented to verify the system’s behavior and ensure correctness.
 
 # GitHub Repository Link:
-https://github.com/{YOUR_USERNAME}/cs-665-assignment-{ASSIGNMENT_NUMBER}
+https://github.com/BoyangXiao108/cs-665-assignment-4
+
 
 # Implementation Description 
 
 
-For each assignment, please answer the following:
+### Design Pattern Used
+This implementation uses the **Adapter Pattern**.  
+The legacy system provides a `LegacyCustomerAPI` interface for accessing binary data,  
+while the new system requires a `ModernCustomerAPI` interface that returns customer data in JSON format.  
+The `LegacyToModernAdapter` class acts as a bridge between these two systems —  
+it implements the modern interface and internally uses an instance of the legacy system to fetch data.
 
-- Explain the level of flexibility in your implementation, including how new object types can
-be easily added or removed in the future.
-- Discuss the simplicity and understandability of your implementation, ensuring that it is
-easy for others to read and maintain.
-- Describe how you have avoided duplicated code and why it is important.
-- If applicable, mention any design patterns you have used and explain why they were
-chosen.
+### Flexibility
+The system is easily extensible.  
+- New types of customer APIs (for example, a future GraphQL or gRPC interface) can be added by simply creating a new adapter class that implements the required interface.  
+- Since both old and new systems are represented by interfaces, developers can inject different implementations without changing existing code.
 
+### Simplicity and Maintainability
+The code is organized into four clear packages:
+interfaces/ → defines APIs (LegacyCustomerAPI, ModernCustomerAPI)
+legacy/ → contains the old system implementation
+adapter/ → implements the Adapter bridging both systems
+test/ → contains JUnit tests demonstrating functionality
+
+Each class serves a single, well-defined purpose and follows the Single Responsibility Principle.  
+The code is written following the Google Java Style Guide, with clear comments and straightforward logic for maintainability.
+
+### Avoiding Duplicated Code
+No duplicated logic exists — all conversions and communication between systems happen through the adapter class.  
+This separation ensures that future updates to the legacy or modern APIs only affect their own modules,  
+and not the rest of the system.
+
+### Why Adapter Pattern
+The Adapter Pattern was chosen because:
+- It allows **interface compatibility** between existing code and new systems.
+- It supports **code reuse** of the legacy implementation.
+- It promotes **loose coupling**, making the system easy to maintain and evolve.
+- It avoids rewriting or refactoring the legacy code, which could be risky or expensive.
 
 # Maven Commands
 
